@@ -1,0 +1,23 @@
+[project]
+name = "oficio-stitch"
+version = "0.1.0"
+description = "Une escaneos parciales de hojas oficio en un PDF de hojas completas"
+requires-python = ">=3.11"
+dependencies = ["pymupdf", "opencv-python", "numpy"]
+
+[project.scripts]
+oficio-stitch = "oficio_stitch.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[dependency-groups]
+dev = ["pytest", "mypy"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["slow: pruebas lentas (rendimiento)"]
+
+[tool.mypy]
+ignore_missing_imports = true
